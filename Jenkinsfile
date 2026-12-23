@@ -8,7 +8,7 @@ pipeline {
 
     environment {
         ENV = 'uat'
-        BASEURL = 'https://example.com'
+        BASEURL = 'https://automationexercise.com/'
         API_BASEURL = 'https://dummyjson.com'
         AUTH_BASEURL = 'https://dummyjson.com'
         MONGO_DB = 'test'
