@@ -1,0 +1,38 @@
+{
+  "scripts": {
+    "clean:allure": "node -e \"const fs=require('fs'); fs.rmSync('allure-results',{recursive:true,force:true}); fs.rmSync('allure-report',{recursive:true,force:true})\"",
+    "clean:report": "node -e \"const fs=require('fs'); fs.rmSync('allure-report',{recursive:true,force:true})\"",
+    "test": "npm run clean:allure && cucumber-js --tags @registration",
+    "test:upload_alert": "npm run clean:allure && cucumber-js --tags \"@file_upload and @javascript_alert\"",
+    "test:new_tab": "npm run clean:allure && cucumber-js --tags @new_tab",
+    "test:save_login": "npm run clean:allure && cucumber-js --tags @save_login",
+    "test:authenticated": "npm run clean:allure && cucumber-js --tags @authenticated",
+    "test:webtable": "npm run clean:allure && cucumber-js --tags @webtable",
+    "test:frames": "npm run clean:allure && cucumber-js --tags @frames",
+    "test:db": "npm run clean:allure && cucumber-js --tags @mongodb",
+    "test:launch": "npm run clean:allure && cucumber-js --tags @launch",
+    "test:api": "npm run clean:allure && cucumber-js --tags @api",
+    "test:shared": "npm run clean:allure && cucumber-js --tags \"@save_login or @authenticated or @frames\"",
+    "test:independent": "npm run clean:allure && cucumber-js --tags \"@launch or @registration or @failedreport or @file_upload or @javascript_alert or @new_tab\" --parallel 2",
+    "test:all": "npm run clean:allure && npm-run-all --parallel test:shared test:independent",
+    "test:dryRun": "cucumber-js --dry-run",
+    "allure:generate": "npm run clean:report && allure classic allure-results --output allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:serve": "npm run allure:generate && npm run allure:open"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.66.0",
+    "dotenv": "^18.0.10",
+    "mongodb": "^7.10.1",
+    "npm-run-all": "^4.1.5",
+    "playwright": "^1.66.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "allure": "^3.34.1",
+    "allure-cucumberjs": "^3.16.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

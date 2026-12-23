@@ -1,0 +1,16 @@
+node_modules/
+dist/
+
+.env
+.env.*
+*.env
+
+allure-results/
+allure-report/
+reports/
+
+test-results/
+playwright-report/
+
+downloads/
+utils/auth.json
