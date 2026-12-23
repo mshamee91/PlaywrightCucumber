@@ -13,7 +13,7 @@
     "test:launch": "npm run clean:allure && cucumber-js --tags @launch",
     "test:api": "npm run clean:allure && cucumber-js --tags @api",
     "test:shared": "npm run clean:allure && cucumber-js --tags \"@save_login or @authenticated or @frames\"",
-    "test:independent": "npm run clean:allure && cucumber-js --tags \"@launch or @registration or @failedreport or @file_upload or @javascript_alert or @new_tab\" --parallel 2",
+    "test:independent": "npm run clean:allure && cucumber-js --tags \"@launch or @registration or @failedreport or @file_upload or @javascript_alert or @new_tab or @mongodb or @api\" --parallel 2",
     "test:all": "npm run clean:allure && npm-run-all --parallel test:shared test:independent",
     "test:dryRun": "cucumber-js --dry-run",
     "allure:generate": "npm run clean:report && allure classic allure-results --output allure-report",
