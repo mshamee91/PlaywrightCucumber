@@ -25,11 +25,11 @@ pipeline {
     }
 
     environment {
-        ENV = 'uat'
+        ENV = 'qa'
         BASEURL = 'https://automationexercise.com/'
-        API_BASEURL = 'https://dummyjson.com'
+        API_BASEURL = 'https://automationexercise.com'
         AUTH_BASEURL = 'https://dummyjson.com'
-        MONGO_DB = 'test'
+        MONGO_DB = 'Practice'
         MONGO_URL = credentials('mongodb-url')
     }
 
