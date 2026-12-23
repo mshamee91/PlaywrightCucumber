@@ -17,7 +17,8 @@ let apiContext: APIRequestContext;
 setDefaultTimeout(30_000);
 
 BeforeAll(async function () {
-    browser = await chromium.launch({ headless: false, slowMo: 1000 });
+    //browser = await chromium.launch({ headless: false, slowMo: 1000 });
+    browser = await chromium.launch({ headless: true });
     database = await connectMongoDB();    
 
     const unauthenticatedApiContext = await request.newContext({ 

@@ -1,0 +1,53 @@
+pipeline {
+    agent any
+
+    tools {
+        nodejs 'Node 22'
+        allure 'allure'
+    }
+
+    environment {
+        ENV = 'uat'
+        BASEURL = 'https://example.com'
+        API_BASEURL = 'https://dummyjson.com'
+        AUTH_BASEURL = 'https://dummyjson.com'
+        MONGO_DB = 'test'
+        MONGO_URL = credentials('mongodb-url')
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Install dependencies') {
+            steps {
+                bat 'npm ci'
+                bat 'npx playwright install chromium'
+            }
+        }
+
+        stage('Run tests') {
+            steps {
+                bat 'npm run test:all'
+            }
+            post {
+                always {
+                    allure([
+                        includeProperties: false,
+                        jdk: '',
+                        reportBuildPolicy: 'ALWAYS',
+                        results: [[path: 'allure-results']]
+                    ])
+
+                    archiveArtifacts(
+                        artifacts: 'reports/cucumber-report.html,allure-results/**/*',
+                        allowEmptyArchive: true
+                    )
+                }
+            }
+        }
+    }
+}
