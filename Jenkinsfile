@@ -1,4 +1,22 @@
 pipeline {
+
+    parameters {
+        choice(
+            name: 'TEST_SCRIPT',
+            choices: [
+                'test:all',
+                'test',
+                'test:api',
+                'test:db',
+                'test:launch',
+                'test:registration',
+                'test:shared',
+                'test:independent'
+            ],
+            description: 'NPM test script'
+        )
+    }
+
     agent any
 
     tools {
@@ -31,7 +49,7 @@ pipeline {
 
         stage('Run tests') {
             steps {
-                bat 'npm run test:all'
+                bat "npm run ${params.TEST_SCRIPT}"
             }
             post {
                 always {
