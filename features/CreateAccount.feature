@@ -11,4 +11,4 @@ Feature: Create and Retrieve Account Details
 
     Examples:
       | createAccountEndpoint | getAccountEndpoint        | title | name         | email             | password   | Day | Month | Year | first name | last name | company     | address1         | address2 | country | state      | city    | Zipcode | mobile number |
-      | /api/createAccount    | /api/getUserDetailByEmail | Mr.   | apitesting00 | testqq11@test.com | tester@007 |   1 |     1 | 1990 | test       | user      | testcompany | 100, test street | ECR      | Canada  | Tamil Nadu | chennai |  600100 |    9999988888 |
+      | /api/createAccount    | /api/getUserDetailByEmail | Mr.   | apitesting00 | testqq12@test.com | tester@007 |   1 |     1 | 1990 | test       | user      | testcompany | 100, test street | ECR      | Canada  | Tamil Nadu | chennai |  600100 |    9999988888 |

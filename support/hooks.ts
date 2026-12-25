@@ -41,7 +41,7 @@ Before(async function (this: CustomWorld, { pickle }) {
     this.browser = browser;
     this.database = database;
     const useSavedLogin = pickle.tags.some(tag => tag.name === "@authenticated");
-    const contextOptions = useSavedLogin ? { storageState: '../utils/auth.json' } : {};
+    const contextOptions = useSavedLogin ? { storageState: 'utils/auth.json' } : {};
 
     this.context = await this.browser.newContext(contextOptions);
     this.page = await this.context.newPage();
